@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import keystatic from '@keystatic/astro';
 import tailwindcss from '@tailwindcss/vite';
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 
@@ -63,6 +63,7 @@ function getAppVersion() {
 const commitSha = getGitCommitSha();
 const gitBranch = getGitBranch();
 const appVersion = getAppVersion();
+const hasResumePdf = existsSync(new URL('./public/Balabat-Resume.pdf', import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
@@ -92,6 +93,7 @@ export default defineConfig({
       'import.meta.env.PUBLIC_APP_VERSION': JSON.stringify(appVersion),
       'import.meta.env.PUBLIC_GIT_SHA': JSON.stringify(commitSha),
       'import.meta.env.PUBLIC_GIT_BRANCH': JSON.stringify(gitBranch),
+      'import.meta.env.PUBLIC_HAS_RESUME_PDF': JSON.stringify(hasResumePdf ? 'true' : 'false'),
     },
     optimizeDeps: {
       exclude: ['@keystatic/astro/api', 'astro:env/server'],

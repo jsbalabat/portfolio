@@ -206,6 +206,7 @@ const gitBranch = import.meta.env.PUBLIC_GIT_BRANCH || "main";
           <!-- Desktop Navigation Items -->
           <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-wider text-text-muted">
             <a href="/#projects" class="hover:text-text transition-colors">Projects</a>
+            <a href="/#experience" class="hover:text-text transition-colors">Experience</a>
             <a href="/#blog" class="hover:text-text transition-colors">Articles</a>
             <a href="/#skills" class="hover:text-text transition-colors">Stack</a>
             <a href="/#contact" class="hover:text-text transition-colors">Contact</a>
@@ -282,6 +283,7 @@ const gitBranch = import.meta.env.PUBLIC_GIT_BRANCH || "main";
         <!-- Nav links -->
         <div class="flex flex-col space-y-1 text-sm uppercase font-semibold text-text">
           <a href="/#projects" class="mobile-nav-link min-h-[44px] flex items-center px-3 py-2.5 rounded-xl hover:bg-surface-raised active:bg-surface-raised hover:text-accent transition-colors touch-manipulation">Projects</a>
+          <a href="/#experience" class="mobile-nav-link min-h-[44px] flex items-center px-3 py-2.5 rounded-xl hover:bg-surface-raised active:bg-surface-raised hover:text-accent transition-colors touch-manipulation">Experience</a>
           <a href="/#blog" class="mobile-nav-link min-h-[44px] flex items-center px-3 py-2.5 rounded-xl hover:bg-surface-raised active:bg-surface-raised hover:text-accent transition-colors touch-manipulation">Articles</a>
           <a href="/#skills" class="mobile-nav-link min-h-[44px] flex items-center px-3 py-2.5 rounded-xl hover:bg-surface-raised active:bg-surface-raised hover:text-accent transition-colors touch-manipulation">Stack</a>
           <a href="/#contact" class="mobile-nav-link min-h-[44px] flex items-center px-3 py-2.5 rounded-xl hover:bg-surface-raised active:bg-surface-raised hover:text-accent transition-colors touch-manipulation">Contact</a>
@@ -875,7 +877,7 @@ const gitBranch = import.meta.env.PUBLIC_GIT_BRANCH || "main";
         handleScrollHeader();
 
         // 4. Dynamic Active Navigation Scroll Spy
-        const sectionIds = ["projects", "skills", "contact"];
+        const sectionIds = ["projects", "experience", "blog", "skills", "contact"];
         const sections = sectionIds
           .map((id) => document.getElementById(id))
           .filter(Boolean) as HTMLElement[];

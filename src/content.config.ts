@@ -12,6 +12,7 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     keyOutcome: z.string().optional(),
     metrics: z.string().optional(),
+    highlights: z.array(z.string()).optional(),
     liveUrl: z.string().url().nullable().optional(),
     repoUrl: z.string().url().nullable().optional(),
     featured: z.boolean().default(true),
